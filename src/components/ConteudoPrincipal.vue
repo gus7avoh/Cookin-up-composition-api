@@ -1,9 +1,13 @@
 <script setup lang = "ts">
+import SuaLista from './SuaLista.vue';
+
 
 </script>
 
 <template>
     <main class = "conteudo-principal">
+      <SuaLista/>
+
 
     </main>
 </template>
