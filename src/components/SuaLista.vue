@@ -1,8 +1,14 @@
 <script setup lang = "ts">
 import Tag from './Tag.vue';
+import type { PropType } from 'vue';
 
-
-const ingredientes: string[] = [];
+const props = defineProps({
+    ingredientes: { 
+        type: Array as PropType<string[]>,
+        required: false,
+        default: () => []
+    }
+})
 
 </script>
 
@@ -17,6 +23,7 @@ const ingredientes: string[] = [];
               <Tag :texto="ingrediente" :ativa="true"/>
             </li>
         </ul>
+
         <p v-else class="paragrafo lista-vazia">
           <img src="../assets/imagens/icones/lista-vazia.svg" alt="Ícone de pesquisa">
           Sua lista está vazia, selecione ingredientes para iniciar.

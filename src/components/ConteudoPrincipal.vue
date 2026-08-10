@@ -1,14 +1,28 @@
 <script setup lang = "ts">
+import SelecionarIngredientes from './SelecionarIngredientes.vue';
 import SuaLista from './SuaLista.vue';
+import {ref} from 'vue' 
 
 
+const ingredientes = ref<string[]>([]);
+
+function adicionarIngrediente(ingrediente : string ){
+  ingredientes.value.push(ingrediente)
+}
+
+function removerIngrediente(ingrediente : string ){
+  ingredientes.value = ingredientes.value.filter((item) => item !== ingrediente)
+}
 </script>
 
 <template>
     <main class = "conteudo-principal">
-      <SuaLista/>
+      <SuaLista :ingredientes="ingredientes"/>
 
-
+      <SelecionarIngredientes
+        @adicionar-ingrediente="adicionarIngrediente($event)"
+        @remover-ingrediente="removerIngrediente($event)"  
+      />
     </main>
 </template>
 
