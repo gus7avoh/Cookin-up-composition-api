@@ -2,24 +2,14 @@
 
 import type ICategoria from '@/interfaces/ICategoria';
 import CardCategoria from './CardCategoria.vue';
+import { onMounted, ref } from 'vue'
+import { obterCategorias } from '@/http/index';
 
-const categorias = <ICategoria[]>([
-  {
-    nome: "Carnes",
-    ingredientes: ["Frango", "Carne bovina", "Lombo de porco"],
-    imagem:  ''
-  },
-  {
-    nome: "Peixes e Frutos do Mar",
-    ingredientes: ["Salmão", "Atum", "Camarão"],
-    imagem:  ''
-  },
-  {
-    nome: "Legumes",
-    ingredientes: ["Alface", "Tomate", "Cenoura"],
-    imagem:  ''
-  }
-]);
+const categorias = ref<ICategoria[]>([])
+
+onMounted(async () => {
+  categorias.value = await obterCategorias()
+})
 
 const emit = defineEmits(['buscarReceitas', 'adicionarIngrediente', 'removerIngrediente']);
 
