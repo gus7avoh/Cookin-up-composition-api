@@ -4,6 +4,7 @@ import type ICategoria from '@/interfaces/ICategoria';
 import CardCategoria from './CardCategoria.vue';
 import { onMounted, ref } from 'vue'
 import { obterCategorias } from '@/http/index';
+import BotaoPrincipal from './BotaoPrincipal.vue';
 
 const categorias = ref<ICategoria[]>([])
 
@@ -11,7 +12,7 @@ onMounted(async () => {
   categorias.value = await obterCategorias()
 })
 
-const emit = defineEmits(['buscarReceitas', 'adicionarIngrediente', 'removerIngrediente']);
+const emit = defineEmits(['TrocarPagina', 'adicionarIngrediente', 'removerIngrediente']);
 
 </script>
 
@@ -37,7 +38,7 @@ const emit = defineEmits(['buscarReceitas', 'adicionarIngrediente', 'removerIngr
       *Atenção: consideramos que você tem em casa sal, pimenta e água.
     </p>
 
-    <!-- <BotaoPrincipal texto="Buscar receitas!" @click="emit('buscarReceitas')" /> -->
+    <BotaoPrincipal texto="Buscar receitas!" @click="emit('TrocarPagina')" /> 
   </section>
 </template>
 

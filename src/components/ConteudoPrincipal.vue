@@ -2,9 +2,13 @@
 import SelecionarIngredientes from './SelecionarIngredientes.vue';
 import SuaLista from './SuaLista.vue';
 import {ref} from 'vue' 
+import MostrarReceitas from './MostrarReceitas.vue';
 
+type Pagina = 'SelecionarIngredientes' | 'MostrarReceitas'
 
 const ingredientes = ref<string[]>([]);
+
+let conteudo = ref<Pagina>('SelecionarIngredientes');
 
 function adicionarIngrediente(ingrediente : string ){
   ingredientes.value.push(ingrediente)
@@ -13,16 +17,30 @@ function adicionarIngrediente(ingrediente : string ){
 function removerIngrediente(ingrediente : string ){
   ingredientes.value = ingredientes.value.filter((item) => item !== ingrediente)
 }
+
+function navegar(pagina: Pagina){
+  conteudo.value = pagina;
+}
+
 </script>
 
 <template>
     <main class = "conteudo-principal">
+
       <SuaLista :ingredientes="ingredientes"/>
 
-      <SelecionarIngredientes
-        @adicionar-ingrediente="adicionarIngrediente($event)"
-        @remover-ingrediente="removerIngrediente($event)"  
-      />
+      <KeepAlive include="SelecionarIngredientes">
+        <SelecionarIngredientes v-if="conteudo === 'SelecionarIngredientes'"
+          @adicionar-ingrediente="adicionarIngrediente($event)"
+          @remover-ingrediente="removerIngrediente($event)"
+          @trocar-pagina="navegar('MostrarReceitas')"  
+        />
+  
+        <MostrarReceitas v-else-if="conteudo === 'MostrarReceitas'"
+          @trocar-pagina="navegar('SelecionarIngredientes')"
+        />
+
+      </KeepAlive>
     </main>
 </template>
 
