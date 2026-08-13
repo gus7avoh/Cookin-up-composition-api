@@ -1,27 +1,32 @@
 <script lang="ts" setup>
-// import { itensDeLista1EstaoEmLista2 } from '@/operacoes/listas';
+import { itensDeLista1EstaoEmLista2 } from '@/operacoes/listas';
 import type { PropType } from 'vue';
 import { obterReceitas } from '@/http';
 import type IReceita from '@/interfaces/IReceita';
 import BotaoPrincipal from './BotaoPrincipal.vue';
-// import CardReceita from './CardReceita.vue';
-import {ref} from 'vue'
+import CardReceita from './CardReceita.vue';
+import {onMounted, ref} from 'vue'
 
 const emit = defineEmits(['TrocarPagina']);
 
-const receitas = await obterReceitas();
-
-const receitasEncontradas = ref<IReceita[]>(receitas.filter((receita) => {
-    //   const possoFazerReceita = itensDeLista1EstaoEmLista2(receita.ingredientes, this.ingredientes);
-    //   return possoFazerReceita;
-}));
-
-defineProps({
+const props = defineProps({
     ingredientes: { 
         type: Array as PropType<string[]>,
         required: true 
     }
 })
+
+let receitas: IReceita[] = [];
+
+const receitasEncontradas = ref<IReceita[]>([]);
+
+onMounted(async () => {
+  receitas = await obterReceitas();
+
+  receitasEncontradas.value = (receitas.filter((receita) => {
+        return itensDeLista1EstaoEmLista2(receita.ingredientes, props.ingredientes);
+  }));
+});
 
 </script>
 
@@ -40,7 +45,7 @@ defineProps({
 
       <ul class="receitas">
         <li v-for="receita of receitasEncontradas" :key="receita.nome">
-          <!-- <CardReceita :receita="receita" /> -->
+          <CardReceita :receita="receita" />
         </li>
       </ul>
     </div>

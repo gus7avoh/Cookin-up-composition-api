@@ -37,6 +37,7 @@ function navegar(pagina: Pagina){
         />
   
         <MostrarReceitas v-else-if="conteudo === 'MostrarReceitas'"
+          :ingredientes="ingredientes"
           @trocar-pagina="navegar('SelecionarIngredientes')"
         />
 
